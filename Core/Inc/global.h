@@ -42,7 +42,15 @@ typedef enum {
     LIGHT_YELLOW
 } LightColor_t;
 
+typedef enum {
+    LIGHT_STATE_R1_GREEN = 0,
+    LIGHT_STATE_R1_YELLOW,
+    LIGHT_STATE_R2_GREEN,
+    LIGHT_STATE_R2_YELLOW
+} LightState_t;
+
 extern SystemMode_t g_mode;
+extern LightState_t g_light_state;
 extern uint8_t g_time_red;
 extern uint8_t g_time_green;
 extern uint8_t g_time_yellow;

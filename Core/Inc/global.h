@@ -85,6 +85,9 @@ void LCD_Init(void);
 void LCD_Clear(void);
 void LCD_SetCursor(uint8_t row, uint8_t col);
 void LCD_Print(const char *str);
+void LCD_PrintLine(uint8_t row, const char *str);
+void LCD_DisplayTuning(LightColor_t color, uint8_t seconds);
+void LCD_Task(void);
 
 void fsm_auto_init(void);
 void fsm_auto_run(void);

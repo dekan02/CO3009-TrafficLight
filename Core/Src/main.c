@@ -63,6 +63,20 @@ static void MX_TIM2_Init(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
+static void Mode_Task(void)
+{
+  if (g_mode == MODE_AUTO) {
+    if (Button_IsPressed(BTN_1)) {
+      g_mode = MODE_MANUAL;
+      fsm_manual_init();
+    }
+  } else if (g_mode == MODE_MANUAL) {
+    if (Button_IsPressed(BTN_1)) {
+      g_mode = MODE_TUNING;
+      fsm_tuning_init();
+    }
+  }
+}
 
 /* USER CODE END 0 */
 
@@ -102,11 +116,18 @@ int main(void)
   TL_Init();
   Button_Init();
   Timer_Init();
+  DHT20_Init();
+  LCD_Init();
   fsm_auto_init();
   HAL_TIM_Base_Start_IT(&htim2);
   SCH_Add_Task(Button_Read, 0, 1);
   SCH_Add_Task(Timer_Run, 0, 1);
+  SCH_Add_Task(Mode_Task, 0, 1);
   SCH_Add_Task(fsm_auto_run, 0, 1);
+  SCH_Add_Task(fsm_manual_run, 0, 1);
+  SCH_Add_Task(fsm_tuning_run, 0, 1);
+  SCH_Add_Task(DHT20_Task, 0, 10);
+  SCH_Add_Task(LCD_Task, 0, 50);
 
   /* USER CODE END 2 */
 

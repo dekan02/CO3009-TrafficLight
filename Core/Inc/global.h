@@ -79,6 +79,7 @@ uint8_t Button_IsHeld(uint8_t index);
 
 uint8_t DHT20_Init(void);
 uint8_t DHT20_Read(float *temp, float *humi);
+void DHT20_Task(void);
 
 void LCD_Init(void);
 void LCD_Clear(void);

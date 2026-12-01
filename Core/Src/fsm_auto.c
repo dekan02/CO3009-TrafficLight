@@ -35,6 +35,10 @@ void fsm_auto_init(void)
 
 void fsm_auto_run(void)
 {
+    if (g_mode != MODE_AUTO) {
+        return;
+    }
+
     if (!Timer_IsExpired(TIMER_AUTO)) {
         return;
     }

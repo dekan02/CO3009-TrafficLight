@@ -2,7 +2,7 @@
 
 Bài tập lớn môn Vi xử lý - Vi điều khiển (CO3009), chạy trên mạch XNUCLEO-F103RB (STM32F103RB, Cortex-M3, 64 MHz).
 
-Thành viên: Nguyễn Đình Khang, Trần Thành.
+Thành viên: Nguyễn Đình Khang, Trần Văn Thành.
 
 ## Chức năng
 

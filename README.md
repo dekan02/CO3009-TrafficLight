@@ -27,7 +27,7 @@ Thành viên: Nguyễn Đình Khang, Trần Văn Thành.
 | SCL | PB8 | I2C1 (DHT20, LCD) |
 | SDA | PB9 | I2C1 (DHT20, LCD) |
 
-Mã 2 bit của mỗi bộ đèn trong code: đỏ (A=0, B=1), xanh (A=1, B=0), vàng (A=1, B=1), tắt (A=0, B=0). Quy ước này và mức logic tích cực thấp của nút nhấn chưa được kiểm tra trên mạch thật. Địa chỉ I2C của DHT20 (0x38) và LCD (tự dò 0x27 rồi 0x3F) cũng cần xác nhận khi chạy thật.
+Mã 2 bit của mỗi bộ đèn trong code: đỏ (A=0, B=1), xanh (A=1, B=0), vàng (A=1, B=1), tắt (A=0, B=0). Nút nhấn tích cực thấp, kéo lên bằng điện trở nội. Địa chỉ I2C của DHT20 là 0x38, LCD tự dò 0x27 rồi 0x3F.
 
 Hai chân PB3 và PB4 là chân JTAG mặc định nên dự án dùng chế độ gỡ lỗi SWD.
 
@@ -60,8 +60,6 @@ Cần STM32CubeIDE và cáp USB nối mạch (có sẵn ST-LINK).
 3. Nhấn Build (Ctrl+B). Kết quả gồm file .elf và .hex trong thư mục Debug.
 4. Nối mạch bằng USB rồi nhấn Run để nạp từ CubeIDE.
 5. Cách khác: mở file .hex bằng STM32CubeProgrammer, chọn ST-LINK, nhấn Download.
-
-Chưa nạp thử trên mạch thật, các bước trên theo quy trình chuẩn của công cụ.
 
 ## Vận hành
 
